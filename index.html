@@ -1,73 +1,430 @@
-<html>
-	<head>
-		<title>6HFIRA | Professional Video Editor</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-	</head>
-	<body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Professional video production for DJs, clubs and events. Pick a pack, add extras and book your date on WhatsApp.">
+<title>Choose your production pack</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7'/%3E%3Cpath d='M12 9l11 7-11 7z' fill='%23ff2e2e'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Anybody;src:url(fonts/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 
-			<div id="wrapper">
+/* red is reserved for "act here" and "you picked this": --accent for lines and text, --fill for solid areas */
+:root{--accent:#ff2e2e;--fill:#e0141f;--line:#2c2c2c;--card:#0e0e0e;--mute:#adadad;--r:16px;color-scheme:dark;accent-color:var(--fill)}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{position:relative;isolation:isolate;min-height:100vh;background:#000;color:#fff;font:400 15px/1.45 Archivo,system-ui,sans-serif;font-stretch:94%;word-spacing:.07em;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+ul,ol{list-style:none}
+svg{width:1.35em;height:1.35em;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.wrap{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;max-width:1360px;margin:auto;padding:0 clamp(16px,3.6vw,52px)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,2vw,28px)}
+h2,summary,.btn{font-weight:750;font-stretch:88%;text-transform:uppercase;line-height:1.15}
+h2{font-size:15px}
+.num{font:800 20px/1.2 Anybody,sans-serif;font-stretch:104%;text-transform:uppercase}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.link{color:var(--mute);font-size:14px;text-underline-offset:3px}
+.link:hover{color:#fff}
 
-					<header id="header">
-						<span><img height="140" src="images/logo.png" alt="" /></span>
-						<h1>Marouane chfira, Professional AE and 3D video editor.</h1>
-						<ul class="icons">
-					<li><a href="https://www.facebook.com/6hfira" class="icon style2 fa-facebook"><span class="label">Facebook</span></a></li>
-					<li><a href="https://www.instagram.com/6hfira" class="icon style2 fa-instagram"><span class="label">Instagram</span></a></li>
-					<li><a href="mailto: Maroinchfira@gmail.com" class="icon style2 fa-envelope-o"><span class="label">Email</span></a></li>
-						</ul>
-					</header>
+/* header: brand + the only progress indicator */
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;height:68px}
+.brand{font:800 clamp(16px,5vw,21px)/1 Anybody,sans-serif;font-stretch:128%;letter-spacing:-.01em;text-decoration:none}
+.brand sup{font:500 .45em Archivo;vertical-align:1em}
+.steps{display:flex;gap:6px}
+.steps li,.steps a{display:flex;align-items:center;gap:9px;text-decoration:none;color:#c4c4c4}
+.steps i{background:#000;display:grid;place-items:center;width:26px;height:26px;border:1.5px solid #5a5a5a;border-radius:50%;font:700 12.5px/1 Archivo,sans-serif}
+.steps i svg{width:13px;height:13px;stroke-width:2.6}
+.steps b{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap;font-weight:650;font-size:14px;text-transform:uppercase}
+.steps .now{color:#fff}.steps .now i{background:var(--fill);border-color:var(--fill)}
+.steps .done i{border-color:#fff;color:#fff}
+.steps a:hover,.steps a:hover i{color:#fff;border-color:#fff}
+.steps .off{opacity:.45}.steps .off b{text-decoration:line-through}
 
-					<section id="main">
+/* hero: big on the first step, small once there is work to do */
+#hero{position:absolute;z-index:-1;top:0;right:0;width:82%;height:330px;object-fit:cover;object-position:30% 0;opacity:.5;
+  -webkit-mask:linear-gradient(90deg,#0000,#000 60%),linear-gradient(#0004,#000 130px,#000 45%,#0000);-webkit-mask-composite:source-in;
+  mask:linear-gradient(90deg,#0000,#000 60%) intersect,linear-gradient(#0004,#000 130px,#000 45%,#0000)}
+.intro{padding:14px 0 22px}
+h1{font:800 26px/1.04 Anybody,sans-serif;font-stretch:122%;letter-spacing:-.02em;text-transform:uppercase;outline:0}
+h1 em{font-style:normal;color:var(--accent);display:inline-block}
+.intro p{margin-top:9px;max-width:32em;color:#dcdcdc;text-shadow:0 1px 8px #000}
+[data-step=pack] .intro{padding:22px 0 26px}
+[data-step=pack] h1{font-size:clamp(25px,7.6vw,40px);max-width:11.5em}
+body:not([data-step=pack]) #hero{height:210px;opacity:.32}
+section,aside{animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-							<section class="thumbnails">
-								<div>
-<iframe src="https://www.instagram.com/p/CBTyRu3lX4f/embed" width="300" height="380" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
-<iframe src="https://www.instagram.com/p/CAD4iuHFDTK/embed" width="300" height="380" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
-<iframe src="https://www.instagram.com/p/B_x1WmZlAhT/embed" width="300" height="380" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
-<iframe src="https://www.instagram.com/p/B_dRWx9ldns/embed" width="300" height="380" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
-<iframe src="https://www.instagram.com/p/B_DdCHzlU7L/embed" width="300" height="380" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
-<iframe src="https://www.instagram.com/p/B79F7iKla-p/embed" width="300" height="380" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
-<iframe src="https://www.instagram.com/p/B7wBTdbFpOr/embed" width="300" height="380" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
-<iframe src="https://www.instagram.com/p/B6yP9fZl7U2/embed" width="300" height="380" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
-<iframe src="https://www.instagram.com/p/B4c-M4eFlow/embed" width="300" height="380" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
-								</div>
-								<div>
-<iframe src="https://www.instagram.com/p/B-5APz0Ff-n/embed" width="300" height="380" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
-<iframe src="https://www.instagram.com/p/B-sPhxhlGFf/embed" width="300" height="380" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
-<iframe src="https://www.instagram.com/p/B-gBilNFoSa/embed" width="300" height="380" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
-<iframe src="https://www.instagram.com/p/B-C_H7plsoc/embed" width="300" height="380" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
-<iframe src="https://www.instagram.com/p/B92EHK8FPJb/embed" width="300" height="380" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
-<iframe src="https://www.instagram.com/p/B50w51sl1Jz/embed" width="300" height="380" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
-<iframe src="https://www.instagram.com/p/B5dZ9d0laKy/embed" width="300" height="380" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
-<iframe src="https://www.instagram.com/p/B5Vea5mFEty/embed" width="300" height="380" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
-<iframe src="https://www.instagram.com/p/B5N5tOwFCrE/embed" width="300" height="380" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
-								</div>
-								<div>
-<iframe src="https://www.instagram.com/p/B9Zthq4lWxM/embed" width="300" height="380" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
-<iframe src="https://www.instagram.com/p/B9FE54Nl3AR/embed" width="300" height="380" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
-<iframe src="https://www.instagram.com/p/B89VBAqFKsh/embed" width="300" height="380" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
-<iframe src="https://www.instagram.com/p/B8WpHRuFJ5L/embed" width="300" height="380" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
-<iframe src="https://www.instagram.com/p/B8CGMAdFn5C/embed" width="300" height="380" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
-<iframe src="https://www.instagram.com/p/B4vFRa2F6Qn/embed" width="300" height="380" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
-<iframe src="https://www.instagram.com/p/B4sU8JjlACr/embed" width="300" height="380" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
-<iframe src="https://www.instagram.com/p/B4kvWrClHQ4/embed" width="300" height="380" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
+h1:focus-visible{outline:0}
 
-								</div>
-							</section>
+/* buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 16px;border:1.5px solid #8a8a8a;border-radius:10px;background:none;color:#fff;font-family:Archivo,sans-serif;font-size:15px;white-space:nowrap;text-decoration:none;cursor:pointer;transition:.2s}
+.btn:hover{border-color:#fff;background:#fff;color:#000}
+.main{background:var(--fill);border-color:var(--fill)}
+.main:hover{background:#b80f18;border-color:#b80f18;color:#fff}
 
-					</section>
+/* step 1: packs */
+#packs{display:grid;gap:18px;padding-bottom:40px}
+.pack{position:relative;display:grid;grid-template:"name price" auto "tag tag" auto "sum sum" auto "go go" auto "inc inc" auto/1fr auto;column-gap:14px;padding:20px 18px 4px;
+  background:linear-gradient(#141414,#0b0b0b);border:1.5px solid var(--line);border-radius:var(--r);transition:border-color .2s}
+.pack:hover{border-color:#555}
+.pack.picked{border-color:var(--accent)}
+.pack h2{grid-area:name;font-size:21px}
+.pack .num{grid-area:price;font-size:21px}
+.badge{position:absolute;top:-13px;left:16px;background:var(--fill);border-radius:99px;padding:5px 12px;font-weight:750;font-size:11.5px;line-height:1.35;text-transform:uppercase}
+.tag{grid-area:tag;margin-top:6px;color:#dcdcdc}
+.sum{grid-area:sum;margin-top:3px;color:var(--mute);font-size:14px}
+.pack .btn{grid-area:go;margin-top:16px;padding:0 8px;white-space:normal}
+.pack:not(.picked) .i-check{display:none}
+details{grid-area:inc}
+summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-size:13.5px;color:var(--mute);cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:#fff}
+summary svg{transition:transform .2s}
+[open]>summary svg{transform:rotate(180deg)}
+.feat{display:grid;gap:11px;padding:4px 0 18px;font-size:14.5px}
+.feat li{display:flex;align-items:center;gap:13px}
+.feat svg{color:#c4c4c4}
 
-					<footer id="footer">
-						<p>&copy; 2020 - 6HFIRA</p>
-					</footer>
+/* steps 2 to 4: work on the left, booking summary on the right, buttons right after the work */
+main,.cols{flex:1;display:flex;flex-direction:column}
+.cols{gap:16px}
+.cols>*{min-width:0}
+.tiles{display:grid;gap:12px}
+.tile{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 18px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;font-size:16px;cursor:pointer;transition:border-color .2s}
+.tile:hover{border-color:#666}
+.tile:has(:checked){border-color:var(--accent)}
+.tile b{margin-left:auto;font-weight:650;white-space:nowrap}
+.tile input{appearance:none;width:24px;height:24px;flex:none;border:1.5px solid #8a8a8a;border-radius:6px;background:center/16px no-repeat;cursor:pointer}
+.tile input:checked{border-color:var(--fill);background-color:var(--fill);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5.5 5.5L20 6.5'/%3E%3C/svg%3E")}
+#s-extras details{margin-top:10px}
+#s-extras summary{justify-content:flex-start;gap:8px}
 
-			</div>
-			<script src="6hfira/assets/js/jquery.min.js"></script>
-			<script src="6hfira/assets/js/jquery.poptrox.min.js"></script>
-			<script src="6hfira/assets/js/skel.min.js"></script>
-			<script src="6hfira/assets/js/main.js"></script>
+.fields{display:grid;gap:18px}
+.field{display:grid;gap:7px;min-width:0;align-content:start;font-weight:600;font-size:14px}
+.field small{color:var(--mute);font-weight:400;font-size:13px}
+.field :is(input,select,textarea){width:100%;min-width:0;min-height:52px;padding:13px 15px;background:#000;border:1.5px solid #4a4a4a;border-radius:10px;color:#fff;font:400 16px/1.4 Archivo,sans-serif}
+.field textarea{min-height:100px;resize:vertical}
+.field :is(input,select,textarea):hover{border-color:#777}
+.field :user-invalid{border-color:var(--accent)}
+.field :is(input,select,textarea):focus{border-color:#fff;outline:0}
+::placeholder{color:#8f8f8f}
 
-	</body>
+.bubble{white-space:pre-wrap;overflow-wrap:anywhere;background:#1c1c1c;border-radius:4px 14px 14px 14px;padding:16px 18px;font-size:16px;line-height:1.5}
+.next{display:grid;gap:14px;counter-reset:n}
+.next li{display:flex;gap:12px;counter-increment:n;color:#dcdcdc}
+.next li::before{content:counter(n);display:grid;place-items:center;flex:none;width:24px;height:24px;border:1.5px solid #5a5a5a;border-radius:50%;font-weight:700;font-size:12.5px;color:#fff}
+#summary{display:none}
+.lines{display:grid;gap:11px;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.lines li{display:flex;justify-content:space-between;gap:14px;color:#cfcfcf}
+.lines li:first-child{color:#fff;font-weight:650;font-size:16px}
+.lines b{font-weight:inherit;white-space:nowrap}
+
+.bar{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:14px;margin:auto calc(-1*clamp(16px,3.6vw,52px)) 0;padding:12px clamp(16px,3.6vw,52px) calc(12px + env(safe-area-inset-bottom));background:#050505;border-top:1px solid var(--line)}
+.bar small{display:block;color:var(--mute);font-size:12.5px;line-height:1.3}
+.bar .main{flex:1;padding:0 12px}
+.back{padding:0 14px}
+.back svg{transform:scaleX(-1)}
+.back span{display:none}
+[data-step=send] .bar div{display:none}
+.pay{display:none;flex-basis:100%;align-items:center;gap:10px;font-size:14px;color:#dcdcdc}
+.pay b{color:#fff}
+[data-step=send] .bar{flex-wrap:wrap;gap:10px 14px}
+[data-step=send] .pay{display:flex}
+
+.err{margin:60px auto;max-width:640px}
+.err code{color:var(--accent)}
+
+@media(min-width:700px){
+  header{height:84px}
+  .steps{gap:0}
+  .steps b{position:static;clip-path:none;width:auto;height:auto}
+  .steps li+li::before{content:"";width:clamp(6px,calc(5vw - 30px),34px);height:1.5px;margin:0 3px 0 12px;background:#444}
+  #hero{width:66%;height:460px;opacity:.7;object-position:50% 20%}
+  .intro{padding:16px 0 30px}
+  .intro p{font-size:17px}
+  h1{font-size:40px}
+  [data-step=pack] .intro{padding:34px 0 44px}
+  [data-step=pack] h1{font-size:clamp(44px,5vw,58px);max-width:13em}
+  body:not([data-step=pack]) #hero{height:260px;opacity:.4}
+  .tiles,.fields{grid-template-columns:1fr 1fr}
+  .wide{grid-column:1/-1}
+  #s-extras .feat{grid-template-columns:1fr 1fr}
+  /* full cards; subgrid keeps price, text and button on the same line across cards */
+  #packs{grid-template-columns:1fr 1fr;gap:0 16px;padding-bottom:36px}
+  .pack{grid-template:none;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:span 6;gap:0;margin-bottom:28px;padding:28px 24px 10px}
+  .pack>*{grid-area:auto!important}
+  .pack h2{font-size:25px}
+  .pack .num{font-size:38px;margin-top:16px}
+  .pack .btn{margin-top:18px}
+  .pack details{margin-top:22px;border-top:1px solid var(--line)}
+  .pack summary{pointer-events:none;margin-top:6px}.pack summary svg{display:none}
+}
+@media(min-width:1200px){
+  #packs{grid-template-columns:repeat(auto-fit,minmax(225px,1fr))}
+  .pack{padding-inline:clamp(16px,1.7vw,24px)}
+  .pack h2{font-size:clamp(20px,1.9vw,25px)}
+  .pack .num{font-size:clamp(27px,2.6vw,36px)}
+  .pack .btn{font-size:14px;gap:7px}
+}
+@media(min-width:1000px){
+  body:not([data-step=pack]) .cols{display:grid;grid-template:"work side" auto "bar side" 1fr/1fr 350px;gap:24px 32px;padding-bottom:56px}
+  aside{grid-area:side;align-self:start;position:sticky;top:24px}
+  #summary{display:block}
+  .bar{grid-area:bar;align-self:start;position:static;justify-content:space-between;margin:0;padding:0;background:none;border:0}
+  .bar div{display:none}
+  [data-step=send] .bar{flex-wrap:nowrap}
+  .pay{order:1;flex:1;justify-content:flex-end}
+  #wa{order:2;min-width:230px}
+  .bar .main{flex:none;min-width:270px}
+  .back span{display:inline}
+}
+</style>
+</head>
+<body data-step="pack">
+
+<svg hidden>
+  <symbol id="camera" viewBox="0 0 24 24"><path d="M3 8h4l1.5-2.5h5L15 8h3v11H3z"/><circle cx="10.5" cy="13" r="3"/><path d="M18 10h3v9h-3"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></symbol>
+  <symbol id="sliders" viewBox="0 0 24 24"><path d="M2 6h11M18 6h4M2 12h4M11 12h11M2 18h9M16 18h6"/><circle cx="15.5" cy="6" r="2.4"/><circle cx="8.5" cy="12" r="2.4"/><circle cx="13.5" cy="18" r="2.4"/></symbol>
+  <symbol id="cloud" viewBox="0 0 24 24"><path d="M7 19a5 5 0 0 1-.6-9.96 6 6 0 0 1 11.5 1.5A4.25 4.25 0 0 1 17.5 19z"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"/></symbol>
+  <symbol id="reel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 9l5 3-5 3z"/></symbol>
+  <symbol id="wave" viewBox="0 0 24 24"><path d="M2 11v2M5 9v6M8 5v14M11 8v8M14 3v18M17 8v8M20 10v4M22.5 11.5v1"/></symbol>
+  <symbol id="infinity" viewBox="0 0 24 24"><path d="M12 12c-2-3-3.5-4-5.5-4a4 4 0 0 0 0 8c2 0 3.500-1 5.500-4s3.500-4 5.500-4a4 4 0 0 1 0 8c-2 0-3.500-1-5.500-4z"/></symbol>
+  <symbol id="image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.500" cy="9.500" r="1.500"/><path d="M4 18l5.500-5 3.500 3 3.500-4 4 4.500"/></symbol>
+  <symbol id="film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.500"/><path d="M8 4v16M16 4v16M3 9.300h5M3 14.700h5M16 9.300h5M16 14.700h5"/></symbol>
+  <symbol id="whatsapp" viewBox="0 0 24 24"><path d="M3 21l1.650-3.800a9 9 0 1 1 3.400 2.900L3 21M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></symbol>
+  <symbol id="disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.500"/><path d="M12 6a6 6 0 0 1 6 6"/></symbol>
+  <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.200a6.500 6.500 0 0 1 3.500 5.800"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21.500S5 15.500 5 10a7 7 0 0 1 14 0c0 5.500-7 11.500-7 11.500z"/><circle cx="12" cy="10" r="2.500"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.500-6.500 10-6.500S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="2.800"/></symbol>
+  <symbol id="cash" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.7"/><path d="M6 12h.01M18 12h.01"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.500a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M6 18L18 6M8 6h10v10"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M4 12.500l5.500 5.500L20 6.500"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+</svg>
+
+<video id="hero" autoplay muted loop playsinline aria-hidden="true"></video>
+
+<div class="wrap" id="app" hidden>
+  <header>
+    <a class="brand" href="#pack"><span id="brand"></span><sup>®</sup></a>
+    <nav aria-label="Booking steps"><ol class="steps"></ol></nav>
+  </header>
+
+  <main>
+  <div class="intro">
+    <h1 tabindex="-1"></h1>
+    <p id="text"></p>
+  </div>
+
+  <form class="cols">
+    <input type="hidden" name="pack">
+    <div>
+      <section id="s-pack"><div id="packs"></div></section>
+      <section id="s-extras">
+        <div class="tiles"></div>
+        <details><summary><span id="already"></span><svg aria-hidden="true"><use href="#chev"/></svg></summary><ul class="feat" id="included"></ul></details>
+      </section>
+      <section id="s-date" class="panel fields"></section>
+      <section id="s-send" class="panel">
+        <div class="top"><h2>Your message</h2><a class="link" href="#date">Edit details</a></div>
+        <div class="bubble" id="preview"></div>
+      </section>
+    </div>
+
+    <aside>
+      <div class="panel" id="summary">
+        <div class="top"><h2>Your booking</h2><a class="link" href="#pack">Change pack</a></div>
+        <ul class="lines"></ul>
+        <div class="top" style="margin:0"><span class="tlabel"></span><output class="num total" style="font-size:26px"></output></div>
+      </div>
+      <div class="panel" id="after"><div class="top"><h2>What happens next</h2></div><ol class="next"></ol></div>
+    </aside>
+
+    <div class="bar">
+      <p class="pay"></p>
+      <a class="btn back" id="back" aria-label="Back"><svg aria-hidden="true"><use href="#arrow"/></svg><span>Back</span></a>
+      <div><small class="tlabel"></small><span class="num total"></span></div>
+      <button class="btn main" id="next"></button>
+      <a class="btn main" id="wa" target="_blank" rel="noopener"></a>
+    </div>
+  </form>
+  </main>
+</div>
+
+<script type="module">
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt()};`);
+const icon = n => `<svg class="i-${esc(n)}" aria-hidden="true"><use href="#${esc(n)}"/></svg>`;
+const load = f => fetch(`config/${f}.json`, { cache: 'no-cache' })
+  .then(r => r.ok ? r.json() : Promise.reject(Error(r.status)))
+  .catch(e => { throw Error(`config/${f}.json: ${e.message}`); });
+
+try {
+  const [site, packs, extras, fields] = await Promise.all(['site', 'packs', 'extras', 'booking'].map(load));
+  const { steps } = site, form = $('form'), hero = $('#hero');
+  const step = id => steps.find(s => s.id === id);
+  const money = n => site.currency + n;
+  const plus = p => p.from ? '+' : ''; // "from": true = starting price, shown as €550+
+  const price = p => p.price == null ? p.priceLabel ?? 'On request' : money(p.price) + plus(p); // null = negotiable
+  const feats = p => p.features.map(f => `<li>${icon(f.icon)}${esc(f.text)}</li>`).join('');
+
+  /* ---- render once ---- */
+  document.title = site.pageTitle;
+  $('#brand').textContent = site.brand;
+  hero.poster = site.heroImage; // still: while loading, after step 1, or if the visitor prefers reduced motion
+
+  $('#packs').innerHTML = packs.map(p => `
+    <article class="pack">
+      <h2>${esc(p.name)}</h2>
+      <p class="tag">${esc(p.tagline)}</p>
+      <div class="num">${esc(price(p))}</div>
+      <p class="sum">${esc(p.summary)}</p>
+      <button type="button" class="btn" data-pack="${esc(p.id)}">${icon('check')}${esc(step('pack').button)} ${esc(p.name)}</button>
+      <details><summary>What's included${icon('chev')}</summary><ul class="feat">${feats(p)}</ul></details>
+      ${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ''}
+    </article>`).join('');
+
+  $('.tiles').innerHTML = extras.map(x =>
+    `<label class="tile"><input type="checkbox" name="extras" value="${esc(x.id)}">${esc(x.label)}<b>+${esc(money(x.price))}</b></label>`).join('');
+  if (site.payment) $('.pay').innerHTML = `${icon('cash')}<span><b>Payment:</b> ${esc(site.payment)}</span>`; else $('.pay').hidden = true;
+  $('.next').innerHTML = site.next.map(t => `<li><span>${esc(t)}</span></li>`).join('');
+
+  const today = new Date().toLocaleDateString('sv'); // local YYYY-MM-DD
+  $('#s-date').innerHTML = fields.map(f => {
+    const at = `name="${esc(f.id)}" ${f.required ? 'required' : ''} placeholder="${esc(f.placeholder ?? '')}" autocomplete="${esc(f.autocomplete ?? 'off')}"`;
+    const input = f.type === 'textarea' ? `<textarea ${at} maxlength="600"></textarea>`
+      : f.type === 'select' ? `<select ${at}><option value="">Select…</option>${f.options.map(o => `<option>${esc(o)}</option>`).join('')}</select>`
+      : `<input type="${esc(f.type)}" ${at} maxlength="120" ${f.type === 'date' ? `min="${today}"` : ''}>`;
+    return `<label class="field ${f.wide ? 'wide' : ''}"><span>${esc(f.label)}${f.required ? '' : ' <small>(optional)</small>'}</span>${input}</label>`;
+  }).join('');
+
+  // phones: lists fold away so the four packs can be compared; bigger screens: always open
+  const big = matchMedia('(min-width:700px)');
+  const fold = () => $$('.pack details').forEach(d => { d.open = big.matches; d.firstElementChild.tabIndex = big.matches ? -1 : 0; });
+  big.addEventListener('change', fold); fold();
+
+  /* ---- restore: phones often reload the tab after switching to WhatsApp ---- */
+  for (const [name, value] of JSON.parse(sessionStorage.booking ?? '[]'))
+    for (const el of form.querySelectorAll(`[name="${CSS.escape(name)}"]`))
+      if (el.type === 'checkbox') el.checked ||= el.value === value; else el.value = value;
+
+  /* ---- choices -> summary, total, message ---- */
+  const chosen = () => packs.find(p => p.id === form.elements.pack.value);
+  // "only": "custom" = just for that pack; "notFor": ["custom"] = every pack but those
+  const off = (x, pack) => x.only ? x.only !== pack.id : !!x.notFor?.includes(pack.id);
+
+  function update() {
+    const pack = chosen(), lead = pack ?? packs.find(p => p.badge); // one highlighted button: the pick, else the popular one
+    $$('[data-pack]').forEach(b => {
+      b.classList.toggle('main', b.dataset.pack === lead?.id);
+      b.parentElement.classList.toggle('picked', b.dataset.pack === pack?.id);
+    });
+    if (!pack) return;
+
+    // disabled = not validated, not in the message; ticks and text return if the visitor switches back
+    const toggle = (el, hide, disable = hide) => { el.closest('label').hidden = hide; el.disabled = disable; };
+    extras.forEach(x => toggle(form.querySelector(`[name=extras][value="${CSS.escape(x.id)}"]`), off(x, pack), off(x, pack) || pack.extras === false));
+    fields.forEach(f => toggle(form.elements[f.id], off(f, pack)));
+
+    const data = new FormData(form);
+    const picked = extras.filter(x => data.getAll('extras').includes(x.id));
+    const open = pack.price == null;
+    const total = open ? 'To be agreed' : money(picked.reduce((sum, x) => sum + x.price, pack.price)) + plus(pack);
+    const show = f => {
+      const v = (data.get(f.id) ?? '').trim();
+      return v && f.type === 'date'
+        ? new Date(v + 'T00:00').toLocaleDateString(site.locale, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }) : v;
+    };
+    const message = [
+      site.greeting, '',
+      `*${pack.name}*: ${open ? 'price to be agreed' : price(pack)}`,
+      ...picked.map(x => `+ ${x.label}: ${money(x.price)}`),
+      ...(open ? [] : [`*Total (est.): ${total}*`]),
+      ...(site.payment ? [`*Payment:* ${site.payment}`] : []), '',
+      ...fields.filter(show).map(f => `*${f.label}:* ${show(f)}`),
+    ].join('\n');
+
+    const line = (a, b = '') => `<li><span>${esc(a)}</span><b>${esc(b)}</b></li>`;
+    $('.lines').innerHTML = line(pack.name, open ? '' : price(pack))
+      + picked.map(x => line(x.label, '+' + money(x.price))).join('')
+      + (pack.extras === false ? line(step('extras').skipped) : '');
+    $$('.tlabel').forEach(e => e.textContent = open ? 'Price' : 'Total (est.)');
+    $$('.total').forEach(e => { e.textContent = total; e.classList.toggle('num', !open); });
+    $('#already').textContent = `Already in ${pack.name}`;
+    $('#included').innerHTML = feats(pack);
+    $('#preview').innerHTML = esc(message).replace(/\*(.+?)\*/g, '<b>$1</b>');
+    $('#wa').href = `https://wa.me/${site.whatsapp.replace(/\D/g, '').replace(/^00/, '')}?text=${encodeURIComponent(message)}`;
+    sessionStorage.booking = JSON.stringify([...data]);
+  }
+
+  /* ---- steps live in the URL hash, so the back button works ---- */
+  const flow = () => steps.filter(s => s.id !== 'extras' || chosen()?.extras !== false);
+  let at, following;
+  function route() {
+    const pack = chosen(), list = flow();
+    const want = steps.find(s => '#' + s.id === location.hash) ?? steps[0];
+    const blocked = pack && want.id === 'send' && !form.checkValidity();
+    const s = !pack ? steps[0] : blocked || !list.includes(want) ? step('date') : want;
+    if (s !== want) history.replaceState(null, '', '#' + s.id);
+    const i = list.indexOf(s), moved = at && at !== s;
+    at = s; following = list[i + 1];
+
+    document.body.dataset.step = s.id;
+    steps.forEach(x => $('#s-' + x.id).hidden = x !== s);
+    $('.steps').innerHTML = steps.map(x => {
+      const n = list.indexOf(x), done = n >= 0 && n < i;
+      const inner = `<i>${n < 0 ? icon('lock') : done ? icon('check') : n + 1}</i><b>${esc(x.label)}</b>`;
+      const open = pack && n >= 0 && x !== s && (x.id !== 'send' || form.checkValidity());
+      return `<li class="${n < 0 ? 'off' : x === s ? 'now' : done ? 'done' : ''}" ${x === s ? 'aria-current="step"' : ''} ${n < 0 ? `title="${esc(x.skipped)}"` : ''}>${open ? `<a href="#${x.id}">${inner}</a>` : inner}</li>`;
+    }).join('');
+    $('h1').innerHTML = `${esc(s.title)} <em>${esc(s.accent)}</em>`;
+    $('#text').textContent = s.text;
+
+    $('aside').hidden = $('.bar').hidden = !i;
+    $('#summary').hidden = !following; $('#after').hidden = !!following;
+    $('#next').hidden = !following; $('#wa').hidden = !!following;
+    $('#next').innerHTML = esc(s.button) + icon('arrow');
+    $('#wa').innerHTML = icon('whatsapp') + esc(s.button);
+    $('#next').formNoValidate = s.id !== 'date';
+    if (i) $('#back').href = '#' + list[i - 1].id;
+
+    // video only on the first step: nothing should move next to a form
+    const play = !i && site.heroVideo && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (play && !hero.hasAttribute('src')) hero.src = site.heroVideo;
+    if (!play && hero.hasAttribute('src')) { hero.removeAttribute('src'); hero.load(); }
+
+    if (moved) { scrollTo(0, 0); $('h1').focus({ preventScroll: true }); }
+    if (blocked) form.reportValidity();
+  }
+
+  $('#packs').addEventListener('click', e => {
+    const id = e.target.closest('[data-pack]')?.dataset.pack;
+    if (!id) return;
+    form.elements.pack.value = id;
+    update();
+    location.hash = flow()[1].id;
+  });
+  form.addEventListener('input', update);
+  form.addEventListener('submit', e => { e.preventDefault(); if (following) location.hash = following.id; });
+  addEventListener('hashchange', route);
+  if (!site.whatsapp) console.warn('config/site.json: "whatsapp" is empty, so WhatsApp will ask the visitor to pick a contact.');
+
+  $('#app').hidden = false;
+  update(); route();
+} catch (e) {
+  document.body.insertAdjacentHTML('beforeend', `<div class="panel err"><h2>Page could not load</h2><p><code>${esc(e.message)}</code></p>${
+    location.protocol === 'file:' ? '<p>Browsers block JSON files when a page is opened by double-click. Serve the folder instead: <code>python3 -m http.server</code></p>' : ''}</div>`);
+}
+</script>
+</body>
 </html>

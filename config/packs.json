@@ -1,0 +1,71 @@
+[
+  {
+    "id": "starter",
+    "name": "Starter",
+    "tagline": "Essential coverage for your set.",
+    "summary": "1 Camera and Social Media Videos",
+    "price": 150,
+    "features": [
+      { "icon": "camera", "text": "1 Camera (Sony FX3)" },
+      { "icon": "clock", "text": "Up to 1 Hour Filming" },
+      { "icon": "play", "text": "Up to 10 Social Media Videos" },
+      { "icon": "cloud", "text": "4K Digital Delivery" }
+    ]
+  },
+  {
+    "id": "pro",
+    "name": "Pro",
+    "tagline": "Multicam production with more impact.",
+    "summary": "3 Cameras and Social Media Videos + Multicam Edit",
+    "price": 300,
+    "badge": "Most popular",
+    "features": [
+      { "icon": "camera", "text": "3 Cameras" },
+      { "icon": "clock", "text": "Up to 1 Hour Filming" },
+      { "icon": "play", "text": "Up to 10 Social Media Videos" },
+      { "icon": "layers", "text": "Multicam DJ Set Edit" },
+      { "icon": "cloud", "text": "4K Digital Delivery" },
+      { "icon": "reel", "text": "Cinematic Reel" },
+      { "icon": "sliders", "text": "Professional Color Grading" },
+      { "icon": "wave", "text": "Audio Sync & Master" }
+    ]
+  },
+  {
+    "id": "experience",
+    "name": "Full Experience",
+    "tagline": "We don't just capture the DJ. We capture the entire night.",
+    "summary": "2 × Sony FX3 + 1 × Sony ZV-E10",
+    "price": 550,
+    "from": true,
+    "features": [
+      { "icon": "clock", "text": "Full event filming, up to 5 hours" },
+      { "icon": "camera", "text": "3 Cameras" },
+      { "icon": "layers", "text": "Multiple camera angles" },
+      { "icon": "disc", "text": "DJ performances and stage coverage" },
+      { "icon": "people", "text": "Crowd reactions and atmosphere" },
+      { "icon": "pin", "text": "Venue and event details" },
+      { "icon": "eye", "text": "Behind-the-scenes moments" },
+      { "icon": "film", "text": "Cinematic event aftermovie (2–5 min)" },
+      { "icon": "reel", "text": "4 social media reels" },
+      { "icon": "image", "text": "Event photography" },
+      { "icon": "sliders", "text": "Professional color grading" },
+      { "icon": "wave", "text": "Audio synchronization" },
+      { "icon": "out", "text": "Social media ready exports" }
+    ]
+  },
+  {
+    "id": "custom",
+    "name": "Custom",
+    "tagline": "Nothing fixed. Tell us what you need and we'll work out a price together.",
+    "summary": "Your setup · Your hours · Your edits",
+    "price": null,
+    "priceLabel": "Let's talk",
+    "extras": false,
+    "features": [
+      { "icon": "camera", "text": "Cameras and crew to suit" },
+      { "icon": "clock", "text": "Filming time to suit" },
+      { "icon": "layers", "text": "Edits, reels and photos as needed" },
+      { "icon": "sliders", "text": "Extras and price agreed together" }
+    ]
+  }
+]

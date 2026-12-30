@@ -1,0 +1,10 @@
+[
+  { "id": "name", "label": "Name / DJ name", "type": "text", "required": true, "autocomplete": "name" },
+  { "id": "event", "label": "Event type", "type": "select", "required": true, "options": ["Club night", "Festival", "Private event", "Studio / DJ set recording", "Other"] },
+  { "id": "date", "label": "Date", "type": "date", "required": true },
+  { "id": "time", "label": "Set start time", "type": "time" },
+  { "id": "venue", "label": "Venue & city", "type": "text", "required": true, "wide": true },
+  { "id": "needs", "label": "What do you need?", "type": "textarea", "required": true, "placeholder": "Cameras, hours, reels, photos, delivery time…", "wide": true, "only": "custom" },
+  { "id": "budget", "label": "Budget", "type": "text", "placeholder": "A number or a range, open to discussion", "wide": true, "only": "custom" },
+  { "id": "notes", "label": "Notes", "type": "textarea", "placeholder": "Set length, vibe, references, links…", "wide": true, "notFor": ["custom"] }
+]

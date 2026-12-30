@@ -1,0 +1,51 @@
+{
+  "brand": "ATLAX6TUDIO",
+  "whatsapp": "",
+  "currency": "€",
+  "locale": "en-GB",
+  "pageTitle": "ATLAX6TUDIO · Choose your production pack",
+  "heroVideo": "img/banner.mp4",
+  "heroImage": "img/banner.webp",
+  "payment": "Cash or bank transfer, after delivery",
+  "greeting": "Hi ATLAX6TUDIO! I'd like to book a production:",
+  "steps": [
+    {
+      "id": "pack",
+      "label": "Pack",
+      "title": "Choose your production",
+      "accent": "pack.",
+      "text": "Professional video production for DJs, clubs and events.",
+      "button": "Choose"
+    },
+    {
+      "id": "extras",
+      "label": "Extras",
+      "skipped": "Extras are part of your custom request",
+      "title": "Add your",
+      "accent": "extras.",
+      "text": "Optional. Continue without any if your pack already covers it.",
+      "button": "Continue"
+    },
+    {
+      "id": "date",
+      "label": "Date",
+      "title": "Book your",
+      "accent": "date.",
+      "text": "Tell us about your event so we can check availability.",
+      "button": "Review"
+    },
+    {
+      "id": "send",
+      "label": "Send",
+      "title": "Send it on",
+      "accent": "WhatsApp.",
+      "text": "Check your booking, then send it to us.",
+      "button": "Book on WhatsApp"
+    }
+  ],
+  "next": [
+    "Tap Book on WhatsApp. It opens with this message filled in.",
+    "Press send in WhatsApp. Nothing reaches us before that.",
+    "We reply to confirm the details with you."
+  ]
+}

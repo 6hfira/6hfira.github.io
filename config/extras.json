@@ -1,0 +1,7 @@
+[
+  { "id": "operator", "label": "Extra Camera Operator", "price": 100 },
+  { "id": "hour", "label": "Extra Filming Hour", "price": 60 },
+  { "id": "reel", "label": "Additional Reel", "price": 40 },
+  { "id": "photo", "label": "Event Photography (Full)", "price": 80, "notFor": ["experience"] },
+  { "id": "express", "label": "Express Delivery (48h)", "price": 80 }
+]
